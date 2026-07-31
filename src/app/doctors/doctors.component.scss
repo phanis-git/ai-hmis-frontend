@@ -1,0 +1,36 @@
+.module-grid{
+    grid-template-columns:350px 1fr;
+}
+
+.action-buttons{
+    margin-top:20px;
+}
+
+.text-center{
+    text-align:center;
+}
+
+.badge{
+    min-width:120px;
+    text-align:center;
+}
+
+.table td{
+    vertical-align: middle;
+}
+
+.btn{
+    min-width:90px;
+}
+
+.form-control.ng-invalid.ng-touched{
+
+    border-color:#ef4444;
+
+}
+
+.form-control.ng-valid.ng-touched{
+
+    border-color:#10b981;
+
+}

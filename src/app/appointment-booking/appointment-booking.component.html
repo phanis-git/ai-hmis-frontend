@@ -1,0 +1,224 @@
+<div class="booking-container">
+  <!-- Progress Tracker -->
+  <div class="progress-tracker">
+    <div class="step-indicator" [class.active]="step >= 1" [class.completed]="step > 1">
+      <div class="step-num">1</div>
+      <div class="step-label">Patient</div>
+    </div>
+    <div class="step-line" [class.active]="step > 1"></div>
+    <div class="step-indicator" [class.active]="step >= 2" [class.completed]="step > 2">
+      <div class="step-num">2</div>
+      <div class="step-label">Department</div>
+    </div>
+    <div class="step-line" [class.active]="step > 2"></div>
+    <div class="step-indicator" [class.active]="step >= 3" [class.completed]="step > 3">
+      <div class="step-num">3</div>
+      <div class="step-label">Doctor</div>
+    </div>
+    <div class="step-line" [class.active]="step > 3"></div>
+    <div class="step-indicator" [class.active]="step >= 4" [class.completed]="step > 4">
+      <div class="step-num">4</div>
+      <div class="step-label">Schedule</div>
+    </div>
+    <div class="step-line" [class.active]="step > 4"></div>
+    <div class="step-indicator" [class.active]="step >= 5" [class.completed]="step > 5">
+      <div class="step-num">5</div>
+      <div class="step-label">Confirm</div>
+    </div>
+  </div>
+
+  <!-- Step 1: Patient Selection / Registration -->
+  <div class="step-content" *ngIf="step === 1">
+    <h2>Select or Register Patient</h2>
+    <div class="mode-selector">
+      <button class="btn" [class.btn-primary]="patientMode === 'search'" (click)="patientMode = 'search'">Search Existing Patient</button>
+      <button class="btn" [class.btn-primary]="patientMode === 'register'" (click)="patientMode = 'register'">Register New Patient</button>
+    </div>
+
+    <!-- Search Mode -->
+    <div *ngIf="patientMode === 'search'" class="search-box">
+      <input type="text" class="form-control" placeholder="Search by name or phone number..." [(ngModel)]="searchQuery" (input)="searchPatients()">
+      <div class="patient-results" *ngIf="filteredPatients.length > 0">
+        <div class="patient-card" *ngFor="let p of filteredPatients" (click)="selectPatient(p)">
+          <div class="patient-info">
+            <h4>{{ p.name }}</h4>
+            <p>Phone: {{ p.phone }} | Email: {{ p.email }}</p>
+          </div>
+          <span class="select-badge">Select →</span>
+        </div>
+      </div>
+      <div *ngIf="searchQuery && filteredPatients.length === 0" class="empty-state">
+        No patients found matching "{{ searchQuery }}". Try registering them!
+      </div>
+    </div>
+
+    <!-- Register Mode -->
+    <div *ngIf="patientMode === 'register'" class="register-form">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" class="form-control" [(ngModel)]="newPatient.fullNm" placeholder="e.g. Alice Smith">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="text" class="form-control" [(ngModel)]="newPatient.phoneNo" placeholder="e.g. 555-0100">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" class="form-control" [(ngModel)]="newPatient.email" placeholder="e.g. alice@example.com">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input type="date" class="form-control" [(ngModel)]="newPatient.dob">
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <select class="form-control" [(ngModel)]="newPatient.gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-success mt-4" (click)="registerAndSelectPatient()">Register & Continue</button>
+    </div>
+  </div>
+
+  <!-- Step 2: Select Department -->
+  <div class="step-content" *ngIf="step === 2">
+    <h2>Select Department</h2>
+    <p class="step-desc">Choose the medical specialty department for the consultation</p>
+    <div class="grid-selector">
+      <div class="grid-card" *ngFor="let dept of departments" (click)="selectDepartment(dept)">
+        <div class="card-icon">🏥</div>
+        <h3>{{ dept }}</h3>
+        <p>Specialized care & expert doctors</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: Select Doctor -->
+  <div class="step-content" *ngIf="step === 3">
+    <h2>Select Doctor</h2>
+    <p class="step-desc">Available specialists in {{ selectedDepartment }}</p>
+    <div class="grid-selector">
+      <div class="grid-card doctor-card" *ngFor="let doc of filteredDoctors" (click)="selectDoctor(doc)">
+        <div class="card-icon">👨‍⚕️</div>
+        <h3>{{ doc.doctorNm }}</h3>
+        <p class="specialty">{{ doc.departmentNm }}</p>
+        <!-- <div class="availability-preview">
+          <strong>Available Days:</strong>
+          <div class="days-list">
+            <span class="day-badge" *ngFor="let day of doc.availability | keys">{{ day }}</span>
+          </div>
+        </div> -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 4: Select Date & Time Slot -->
+  <div class="step-content" *ngIf="step === 4">
+    <h2>Check Doctor Availability & Select Schedule</h2>
+    <p class="step-desc">Consultation with {{ selectedDoctor?.doctorNm }}</p>
+
+    <div class="schedule-picker">
+      <div class="form-group">
+        <label>Select Date</label>
+        <input type="date" class="form-control" [(ngModel)]="appointmentDate" (change)="onDateChange()">
+      </div>
+
+      <!-- <div class="slots-section" *ngIf="appointmentDate">
+        <h3>Available Time Slots</h3>
+        <div *ngIf="availableSlots.length === 0" class="empty-state alert-warning">
+          No available slots for this date. Please select another date.
+        </div>
+        <div class="slots-grid" *ngIf="availableSlots.length > 0">
+          <button class="slot-btn" 
+                  *ngFor="let slot of availableSlots" 
+                  [class.selected]="selectedTimeSlot === slot"
+                  (click)="selectTimeSlot(slot)">
+            {{ slot }}
+          </button>
+        </div>
+      </div> -->
+      <div class="slots-section" *ngIf="appointmentDate">
+
+        <h3>Available Time Slots</h3>
+      
+        <div *ngIf="availableSlots.length === 0" class="empty-state alert-warning">
+          No available slots.
+        </div>
+      
+        <div class="slots-grid" *ngIf="availableSlots.length > 0">
+      
+          <button
+            type="button"
+            class="slot-btn"
+            *ngFor="let slot of availableSlots"
+            [class.selected]="selectedTimeSlot === slot"
+            (click)="selectTimeSlot(slot)">
+      
+            {{ slot }}
+      
+          </button>
+      
+        </div>
+      
+      </div>
+    </div>
+
+    <div class="step-actions mt-4" *ngIf="selectedTimeSlot">
+      <button class="btn btn-primary" (click)="nextStep()">Continue to Confirmation</button>
+    </div>
+  </div>
+
+  <!-- Step 5: Appointment Confirmation & Payment -->
+  <div class="step-content" *ngIf="step === 5">
+    <h2>Appointment Confirmation</h2>
+    <p class="step-desc">Please review the appointment details before finalizing</p>
+
+    <div class="summary-card">
+      <div class="summary-section">
+        <h3>Patient Details</h3>
+        <p><strong>Name:</strong> {{ selectedPatient?.fullNm }}</p>
+        <p><strong>Phone:</strong> {{ selectedPatient?.phoneNo }}</p>
+      </div>
+      <div class="summary-section">
+        <h3>Consultation Details</h3>
+        <p><strong>Department:</strong> {{ selectedDepartment }}</p>
+        <p><strong>Doctor:</strong> {{ selectedDoctor?.doctorNm }}</p>
+        <p><strong>Date & Time:</strong> {{ appointmentDate }} at {{ selectedTimeSlot }}</p>
+      </div>
+      <div class="summary-section payment-section">
+        <h3>Payment (Optional)</h3>
+        <div class="form-group checkbox-group">
+          <label>
+            <input type="checkbox" [(ngModel)]="paymentRequired"> Collect Payment Now
+          </label>
+        </div>
+        <div *ngIf="paymentRequired" class="payment-details">
+          <p><strong>Consultation Fee:</strong> ${{ paymentAmount }}</p>
+          <div class="form-group">
+            <label>Payment Method</label>
+            <select class="form-control" [(ngModel)]="paymentMode">
+              <option value="Cash">Cash</option>
+              <option value="Card">Credit/Debit Card</option>
+              <option value="Insurance">Insurance Claim</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-actions mt-4">
+      <button class="btn btn-success" (click)="confirmAppointment()">Confirm & Book Appointment</button>
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <div class="navigation-footer" *ngIf="step > 1">
+    <button class="btn btn-secondary" (click)="prevStep()">← Back</button>
+  </div>
+</div>

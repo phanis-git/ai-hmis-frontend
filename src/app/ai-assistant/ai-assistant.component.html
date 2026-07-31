@@ -1,0 +1,48 @@
+<!-- Floating Chat Button -->
+<div class="ai-chat-widget" [class.open]="isOpen">
+  <button class="chat-trigger" (click)="toggleChat()">
+    <span class="icon" *ngIf="!isOpen">🤖</span>
+    <span class="icon" *ngIf="isOpen">❌</span>
+    <span class="badge-pulse" *ngIf="!isOpen">AI Copilot</span>
+  </button>
+
+  <!-- Chat Window -->
+  <div class="chat-window" *ngIf="isOpen">
+    <div class="chat-header">
+      <div class="ai-avatar">🤖</div>
+      <div class="header-info">
+        <h3>AI Copilot</h3>
+        <span class="status-dot"></span> <small>Online & Ready</small>
+      </div>
+    </div>
+
+    <div class="chat-body">
+      <div class="message-list">
+        <div class="message-wrapper" *ngFor="let msg of messages" [class.user]="msg.sender === 'user'">
+          <div class="message-bubble">
+            <p class="message-text">{{ msg.text }}</p>
+            <span class="message-time">{{ msg.timestamp | date:'shortTime' }}</span>
+          </div>
+
+          <!-- Quick Suggestions -->
+          <div class="suggestions-container" *ngIf="msg.suggestions && msg.suggestions.length > 0">
+            <button class="suggestion-chip" *ngFor="let sug of msg.suggestions" (click)="sendMessage(sug)">
+              {{ sug }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-footer">
+      <input type="text" 
+             class="chat-input" 
+             placeholder="Ask AI anything (e.g. 'How to book?')..." 
+             [(ngModel)]="userInput" 
+             (keyup.enter)="sendMessage()">
+      <button class="send-btn" (click)="sendMessage()">
+        ➔
+      </button>
+    </div>
+  </div>
+</div>

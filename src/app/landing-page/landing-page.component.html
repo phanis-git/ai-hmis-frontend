@@ -1,0 +1,114 @@
+<div class="landing-container">
+  <!-- Navigation Bar -->
+  <nav class="landing-nav">
+    <div class="brand">
+      <span class="logo">🏥</span>
+      <span class="title">AI-HMIS</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-outline" (click)="openAuth('login')">Sign In</button>
+      <button class="btn btn-primary" (click)="openAuth('signup')">Get Started</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section">
+    <div class="hero-content">
+      <span class="badge-tag">✨ Next-Gen Healthcare Management</span>
+      <h1>Intelligent Hospital Management, Simplified.</h1>
+      <p>Empower your clinic or hospital with real-time OPD/IPD queues, smart pharmacy inventory, automated billing, and an integrated AI Copilot Assistant.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary btn-lg" (click)="openAuth('signup')">Register Your Hospital</button>
+        <button class="btn btn-secondary btn-lg" (click)="openAuth('login')">Explore Demo</button>
+      </div>
+    </div>
+    <div class="hero-graphic">
+      <div class="mock-dashboard">
+        <div class="mock-header">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        </div>
+        <div class="mock-body">
+          <div class="mock-sidebar"></div>
+          <div class="mock-content">
+            <div class="mock-card"></div>
+            <div class="mock-card"></div>
+            <div class="mock-card wide"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Features Grid -->
+  <section class="features-section">
+    <h2>Comprehensive Modules Built for Modern Care</h2>
+    <p class="section-subtitle">Everything you need to run a clinical facility efficiently, styled in a fresh green aesthetic.</p>
+    
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🩺</div>
+        <h3>OPD & IPD Tracking</h3>
+        <p>Manage walk-in queues, ward allocations, bed tracking, and clinical conditions seamlessly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💊</div>
+        <h3>Smart Pharmacy</h3>
+        <p>Track medicine stock levels, categories, pricing, and expiry dates with automated low-stock alerts.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <h3>Automated Billing</h3>
+        <p>Generate invoices, track payments, and manage transaction histories across all departments.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔬</div>
+        <h3>Lab & Radiology</h3>
+        <p>Manage pathology tests, blood work, X-Rays, MRI, and CT Scans with instant digital report uploads.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Auth Modal (Login / Signup) -->
+  <div class="auth-modal-backdrop" *ngIf="showAuthModal">
+    <div class="auth-modal">
+      <button class="close-btn" (click)="closeAuth()">×</button>
+      
+      <div class="auth-header">
+        <h2>{{ authMode === 'login' ? 'Welcome Back' : 'Create Account' }}</h2>
+        <p>{{ authMode === 'login' ? 'Sign in to access your HMIS dashboard' : 'Register your facility to get started' }}</p>
+      </div>
+
+      <div class="auth-body">
+        <div class="alert alert-danger" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+        <div class="form-group" *ngIf="authMode === 'signup'">
+          <label>Full Name / Facility Name</label>
+          <input type="text" class="form-control" [(ngModel)]="name" placeholder="e.g. Dr. Sarah Jenkins">
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" class="form-control" [(ngModel)]="email" placeholder="e.g. sarah@hospital.com">
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" class="form-control" [(ngModel)]="password" placeholder="••••••••">
+        </div>
+
+        <button class="btn btn-primary w-100 mt-4" (click)="submitAuth()">
+          {{ authMode === 'login' ? 'Sign In' : 'Register & Launch' }}
+        </button>
+
+        <div class="auth-footer">
+          <p *ngIf="authMode === 'login'">
+            Don't have an account? <a (click)="authMode = 'signup'">Sign up here</a>
+          </p>
+          <p *ngIf="authMode === 'signup'">
+            Already have an account? <a (click)="authMode = 'login'">Sign in here</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

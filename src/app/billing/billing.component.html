@@ -1,0 +1,77 @@
+<div class="module-container">
+  <div class="module-header">
+    <h2>Billing & Invoicing</h2>
+    <p>Generate invoices, track payments, and manage transaction histories across departments</p>
+  </div>
+
+  <div class="module-grid">
+    <!-- Create Invoice Form -->
+    <div class="panel form-panel">
+      <div class="panel-header"><h3>Generate New Invoice</h3></div>
+      <div class="panel-body">
+        <div class="form-group">
+          <label>Patient Name</label>
+          <input type="text" class="form-control" [(ngModel)]="newBill.patientName" placeholder="e.g. Alice Green">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Department / Module</label>
+            <select class="form-control" [(ngModel)]="newBill.module">
+              <option value="OPD">OPD Consultation</option>
+              <option value="IPD">IPD Admission</option>
+              <option value="Pharmacy">Pharmacy / Medicines</option>
+              <option value="Lab">Laboratory Test</option>
+              <option value="Radiology">Radiology Scan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Amount ($)</label>
+            <input type="number" class="form-control" [(ngModel)]="newBill.amount" placeholder="0.00">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Payment Status</label>
+          <select class="form-control" [(ngModel)]="newBill.status">
+            <option value="Paid">Paid</option>
+            <option value="Unpaid">Unpaid</option>
+          </select>
+        </div>
+        <button class="btn btn-primary w-100" (click)="addBill()">Generate Invoice</button>
+      </div>
+    </div>
+
+    <!-- Billing Records Table -->
+    <div class="panel table-panel">
+      <div class="panel-header"><h3>Recent Transactions</h3></div>
+      <div class="panel-body table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Invoice ID</th>
+              <th>Patient</th>
+              <th>Module</th>
+              <th>Amount</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let b of bills">
+              <td><strong>{{ b.id }}</strong></td>
+              <td>{{ b.patientName }}</td>
+              <td>{{ b.module }}</td>
+              <td>${{ b.amount | number:'1.2-2' }}</td>
+              <td>{{ b.date }}</td>
+              <td>
+                <span class="badge" [ngClass]="{
+                  'badge-success': b.status === 'Paid',
+                  'badge-warning': b.status === 'Unpaid'
+                }">{{ b.status }}</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

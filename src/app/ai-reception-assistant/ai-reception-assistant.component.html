@@ -1,0 +1,216 @@
+
+<div class="interpreter-container">
+
+    <!-- Header -->
+    <div class="header">
+      <h2>🤖 AI Hospital Reception Interpreter</h2>
+    </div>
+  
+    <!-- Language Selection -->
+    <div class="language-section">
+        
+        <div class="language-box">
+            <label>Receptionist Language</label>
+      
+            <select [(ngModel)]="receptionLanguage">
+              <option>English</option>
+              <option>Hindi</option>
+              <option>Telugu</option>
+              <option>Tamil</option>
+              <option>Kannada</option>
+            </select>
+          </div>  
+      <div class="language-box">
+        <label>Patient Language</label>
+  
+        <select [(ngModel)]="patientLanguage">
+          <option>English</option>
+          <option>Hindi</option>
+          <option>Telugu</option>
+          <option>Tamil</option>
+          <option>Kannada</option>
+        </select>
+      </div>
+  
+     
+  
+    </div>
+  
+    <!-- Panels -->
+  
+    <div class="panel-container">
+  
+      <!-- Receptionist -->
+  
+      <div class="panel">
+        <div class="panel-title">
+          👩‍⚕️ Receptionist Panel
+        </div>
+        <div class="button-row">
+  
+          <button class="start-btn" [disabled]="isReceptionListening" (click)="startReceptionSpeech()">
+            🎤 Start Speaking
+          </button>
+  
+          <button class="stop-btn"  [disabled]="!isReceptionListening" (click)="stopReceptionSpeech()">
+            🛑 Stop
+          </button>
+          <div *ngIf="isReceptionListening" class="listening-status">
+            🎤 Listening...
+        </div>
+  
+        </div>
+  
+        <div class="field">
+  
+          <label>Receptionist Speech</label>
+  
+          <textarea
+            rows="5"
+            [(ngModel)]="receptionSpeech"
+            placeholder="Speech will appear here...">
+          </textarea>
+  
+        </div>
+  
+        <div class="field">
+  
+          <label>Translation</label>
+  
+          <textarea
+            rows="5"
+            [(ngModel)]="translatedForPatient"
+            placeholder="Translated text">
+          </textarea>
+  
+        </div>
+  
+        <button class="speak-btn" (click)="speakPatient()">
+          🔊 Speak to Patient
+        </button>
+  
+      </div>
+  
+      <!-- Patient -->
+  
+      <div class="panel">
+  
+        <div class="panel-title">
+          🧑 Patient Panel
+        </div>
+  
+        <div class="button-row">
+  
+          <button class="start-btn" [disabled]="isPatientListening" (click)="startPatientSpeech()">
+            🎤 Listen Patient
+          </button>
+  
+          <button class="stop-btn"  [disabled]="!isPatientListening" (click)="stopPatientSpeech()">
+            🛑 Stop
+          </button>
+          <div *ngIf="isPatientListening" class="listening-status">
+            🎤 Listening...
+        </div>
+  
+        </div>
+  
+        <div class="field">
+  
+          <label>Patient Speech</label>
+  
+          <textarea
+            rows="5"
+            [(ngModel)]="patientSpeech"
+            placeholder="Speech will appear here...">
+          </textarea>
+  
+        </div>
+  
+        <div class="field">
+  
+          <label>Translation</label>
+  
+          <textarea
+            rows="5"
+            [(ngModel)]="translatedForReception"
+            placeholder="Translated text">
+          </textarea>
+  
+        </div>
+  
+        <button class="speak-btn" (click)="speakReception()">
+          🔊 Speak to Receptionist
+        </button>
+  
+      </div>
+  
+    </div>
+
+    <!-- Conversation History -->
+
+<div class="conversation-container">
+
+  <div class="conversation-header">
+
+    <h3>💬 Conversation History</h3>
+
+    <button class="clear-btn"
+            (click)="clearConversationHistory()">
+      Clear
+    </button>
+
+  </div>
+
+
+  <div
+      class="conversation-card"
+      *ngFor="let chat of conversationHistory">
+
+      <div class="conversation-top">
+
+        <span class="speaker">
+
+          {{chat.speaker}}
+
+        </span>
+
+        <span class="time">
+
+          {{chat.time}}
+
+        </span>
+
+      </div>
+
+
+      <div class="conversation-text">
+
+        <strong>Original:</strong>
+
+        {{chat.original}}
+
+      </div>
+
+
+      <div class="conversation-text">
+
+        <strong>Translated:</strong>
+
+        {{chat.translated}}
+
+      </div>
+
+  </div>
+
+
+  <div
+      class="empty-history"
+      *ngIf="conversationHistory.length==0">
+
+      No conversation yet.
+
+  </div>
+
+</div>
+  
+  </div>

@@ -1,0 +1,72 @@
+<div class="module-container">
+  <div class="module-header">
+    <h2>Hospital Analytics & Reports</h2>
+    <p>Comprehensive overview of hospital performance, revenue, and department metrics</p>
+  </div>
+
+  <!-- Stats Cards Grid -->
+  <div class="stats-grid">
+    <div class="stat-card today">
+      <div class="stat-icon">📈</div>
+      <div class="stat-info">
+        <h3>Total Appointments</h3>
+        <p class="stat-value">{{ totalAppointments }}</p>
+      </div>
+    </div>
+    <div class="stat-card completed">
+      <div class="stat-icon">💰</div>
+      <div class="stat-info">
+        <h3>Total Revenue</h3>
+        <p class="stat-value">${{ totalRevenue | number:'1.2-2' }}</p>
+      </div>
+    </div>
+    <div class="stat-card pending">
+      <div class="stat-icon">🏥</div>
+      <div class="stat-info">
+        <h3>OPD Consultations</h3>
+        <p class="stat-value">{{ totalOpd }}</p>
+      </div>
+    </div>
+    <div class="stat-card upcoming">
+      <div class="stat-icon">🛌</div>
+      <div class="stat-info">
+        <h3>IPD Admissions</h3>
+        <p class="stat-value">{{ totalIpd }}</p>
+      </div>
+    </div>
+    <div class="stat-card cancelled">
+      <div class="stat-icon">⚠️</div>
+      <div class="stat-info">
+        <h3>Low Stock Alerts</h3>
+        <p class="stat-value">{{ lowStockItems }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report Actions -->
+  <div class="panel">
+    <div class="panel-header">
+      <h3>Generate Custom Reports</h3>
+      <button class="btn btn-primary" (click)="printReport()">🖨️ Print Executive Summary</button>
+    </div>
+    <div class="panel-body">
+      <div class="report-options">
+        <div class="report-card">
+          <h4>Financial Audit Report</h4>
+          <p>Detailed breakdown of billing, pending invoices, and pharmacy sales.</p>
+          <button class="btn btn-sm btn-success">Download PDF</button>
+        </div>
+        <div class="report-card">
+          <h4>Patient Demographics</h4>
+          <p>Analysis of patient age, gender, and department distribution.</p>
+          <button class="btn btn-sm btn-success">Download PDF</button>
+        </div>
+        <div class="report-card">
+          <h4>Inventory & Supply Audit</h4>
+          <p>Full audit of surgical tools, consumables, and low stock items.</p>
+          <button class="btn btn-sm btn-success">Download PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

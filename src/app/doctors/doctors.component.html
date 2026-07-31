@@ -1,0 +1,174 @@
+<div class="module-container">
+
+    <div class="module-header">
+        <h2>Doctor Master</h2>
+        <p>Manage Doctors</p>
+    </div>
+
+    <div class="module-grid">
+
+        <!-- FORM -->
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <h3>{{isEdit ? 'Update Doctor' : 'Add Doctor'}}</h3>
+            </div>
+
+            <div class="panel-body">
+
+                <form [formGroup]="doctorForm">
+
+                    <div class="form-group">
+
+                        <label>Doctor Name</label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            formControlName="doctorNm"
+                            placeholder="Enter Doctor Name">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Department</label>
+
+                        <select
+                            class="form-control"
+                            formControlName="departmentNm">
+
+                            <option value="">Select Department</option>
+
+                            <option *ngFor="let item of departmentList"
+                                    [value]="item">
+                                {{item}}
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="action-buttons">
+
+                        <button
+                            type="button"
+                            class="btn btn-primary"
+                            (click)="saveDoctor()">
+
+                            {{isEdit ? 'Update' : 'Save'}}
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            (click)="resetForm()">
+
+                            Reset
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <h3>Doctors</h3>
+            </div>
+
+            <div class="panel-body">
+
+                <div class="table-responsive">
+
+                    <table class="table">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>#</th>
+                            <th>Doctor Name</th>
+                            <th>Department</th>
+                            <th width="150">Action</th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        <tr *ngFor="let doctor of doctorList; let i=index">
+
+                            <td>{{i+1}}</td>
+
+                            <td>{{doctor.doctorNm}}</td>
+
+                            <td>
+
+                                <span class="badge badge-info">
+
+                                    {{ doctor.departmentNm || 'N/A' }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <div class="action-buttons">
+
+                                    <button
+                                        class="btn btn-success btn-xs"
+                                        (click)="editDoctor(doctor)">
+
+                                        Edit
+
+                                    </button>
+
+                                    <button
+                                        class="btn btn-danger btn-xs"
+                                        (click)="deleteDoctor(doctor.doctorId)">
+
+                                        Delete
+
+                                    </button>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        <tr *ngIf="doctorList.length==0">
+
+                            <td colspan="4" class="text-center">
+
+                                No Doctors Found
+
+                            </td>
+
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
