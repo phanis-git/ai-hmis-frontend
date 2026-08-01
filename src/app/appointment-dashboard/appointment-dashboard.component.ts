@@ -85,13 +85,13 @@ export class AppointmentDashboardComponent implements OnInit {
     this.doctorStats = Array.from(docMap.entries()).map(([name, count]) => ({ name, count }));
   }
 
-  // updateStatus(id: string, status: Appointment['status']) {
-  //   let notes = '';
-  //   if (status === 'Completed') {
-  //     notes = prompt('Enter visit notes (optional):') || '';
-  //   }
-  //   this.appointmentService.updateAppointmentStatus(id, status, notes);
-  // }
+  updateStatus(id: string, status: Appointment['status']) {
+    // let notes = '';
+    // if (status === 'Completed') {
+    //   notes = prompt('Enter visit notes (optional):') || '';
+    // }
+    // this.appointmentService.updateAppointmentStatus(id, status, notes);
+  }
 
   // updatePayment(id: string, paymentStatus: Appointment['paymentStatus']) {
   //   this.appointmentService.updatePaymentStatus(id, paymentStatus);
