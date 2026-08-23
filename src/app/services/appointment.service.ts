@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { environment } from 'src/environments/environment.prod';
 export interface Patient {
   id: string;
   fullNm: string;
@@ -39,8 +40,10 @@ export interface Appointment {
 })
 export class AppointmentService {
 
-  private apiUrl = 'http://localhost:8080/appointment';
-  private doctorApiUrl = 'http://localhost:8080/doctors';
+  // private apiUrl = 'http://localhost:8080/appointment';
+  private apiUrl = `${environment.apiUrl}/api/appointment`   ///api/api/appointment
+  // private doctorApiUrl = 'http://localhost:8080/doctors';
+  private doctorApiUrl = `${environment.apiUrl}/api/doctors`   ///api/api/doctors
 
   private patients: Patient[] = [
     { id: 'P001', fullNm: 'John Doe', phoneNo: '555-0199', email: 'john.doe@example.com', dob: '1985-05-12', gender: 'Male' },
