@@ -9,7 +9,7 @@ import { environment } from 'src/environments/environment.prod';
 export class IpdPatientsService {
 
   // private apiUrl = 'http://localhost:8080/ipdPatients';
-   private apiUrl = `${environment.apiUrl}/api/ipdPatients`  
+   private apiUrl = `${environment.apiUrl}/ipdPatients`  
   
     constructor(private http: HttpClient) { }
 

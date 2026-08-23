@@ -10,7 +10,7 @@ import { environment } from 'src/environments/environment.prod';
 export class DoctorService {
 
   // private apiUrl = 'http://localhost:8080/doctors';
-   private apiUrl = `${environment.apiUrl}/api/doctors`  
+   private apiUrl = `${environment.apiUrl}/doctors`  
 
   constructor(private http: HttpClient) { }
 

@@ -19,7 +19,7 @@ export interface AiResponse {
 export class AiSpeechTextService {
 
   // private apiUrl = 'http://localhost:8080/api/ai-speech-to-text';
-   private apiUrl = `${environment.apiUrl}/api/ai-speech-to-text`   ///api/api/ai-speech-to-text
+   private apiUrl = `${environment.apiUrl}/ai-speech-to-text`   ///api/api/ai-speech-to-text
 
   constructor(private http: HttpClient) { }
   extractPatientData(text: string): Observable<AiResponse> {

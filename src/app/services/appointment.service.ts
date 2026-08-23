@@ -41,9 +41,9 @@ export interface Appointment {
 export class AppointmentService {
 
   // private apiUrl = 'http://localhost:8080/appointment';
-  private apiUrl = `${environment.apiUrl}/api/appointment`   ///api/api/appointment
+  private apiUrl = `${environment.apiUrl}/appointment`   ///api/api/appointment
   // private doctorApiUrl = 'http://localhost:8080/doctors';
-  private doctorApiUrl = `${environment.apiUrl}/api/doctors`   ///api/api/doctors
+  private doctorApiUrl = `${environment.apiUrl}/doctors`   ///api/api/doctors
 
   private patients: Patient[] = [
     { id: 'P001', fullNm: 'John Doe', phoneNo: '555-0199', email: 'john.doe@example.com', dob: '1985-05-12', gender: 'Male' },

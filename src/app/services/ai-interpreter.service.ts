@@ -9,7 +9,7 @@ import { environment } from 'src/environments/environment.prod';
 export class AiInterpreterService {
 
   // private apiUrl = "http://localhost:8080/api/interpreter";
-  private apiUrl = `${environment.apiUrl}/api/interpreter`   ///api/api/interpreter
+  private apiUrl = `${environment.apiUrl}/interpreter`   ///api/api/interpreter
 
   constructor(private http: HttpClient) { }
 
